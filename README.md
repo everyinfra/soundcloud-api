@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public SoundCloud data with Python or curl. You can search tracks and playlists by keyword and read a track's details and an artist's profile. You need one EveryInfra API key. You do not need a SoundCloud account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra SoundCloud API has 6 capabilities, all listed on the platform page: <https://everyinfra.com/en/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+This repo reads public SoundCloud data with Python or curl. You can search tracks and playlists by keyword and read a track's details and an artist's profile. You need one EveryInfra API key. You do not need a SoundCloud account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra SoundCloud API has 6 capabilities, all listed on the platform page: <https://everyinfra.com/en/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -21,7 +21,7 @@ python main.py playlists lofi --out playlists.csv
 
 - For `track`, pass a track link. For `artist`, pass a soundcloud.com/<artist> page (a track link also works; the artist part is used). The `url` and `artist_url` from a `search` result work.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -59,7 +59,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_mcp>
 
 ### Price
 
@@ -71,8 +71,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `search_playlists` | $1.39 |
 
 - Billing is per call, about $0.0014 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
-- Prices for the other 2 SoundCloud capabilities are on the platform page: <https://everyinfra.com/en/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_pricing>
+- Prices for the other 2 SoundCloud capabilities are on the platform page: <https://everyinfra.com/en/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -105,7 +105,7 @@ These are the fields that the 4 capabilities returned in our test. Each meaning 
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 | `genre` | Genre. |
 
-All parameters and fields: <https://everyinfra.com/en/soundcloud-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+All parameters and fields: <https://everyinfra.com/en/soundcloud-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_fields_search>
 
 #### `track` (track)
 
@@ -136,7 +136,7 @@ All parameters and fields: <https://everyinfra.com/en/soundcloud-api/search?utm_
 
 In this test `text`, `genre`, and `tags` were empty. Not every record has a value for them.
 
-All parameters and fields: <https://everyinfra.com/en/soundcloud-api/track?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+All parameters and fields: <https://everyinfra.com/en/soundcloud-api/track?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_fields_track>
 
 #### `artist` (artist details)
 
@@ -161,7 +161,7 @@ All parameters and fields: <https://everyinfra.com/en/soundcloud-api/track?utm_s
 
 In this test `bio` and `city` were empty. Not every record has a value for them.
 
-All parameters and fields: <https://everyinfra.com/en/soundcloud-api/artist?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+All parameters and fields: <https://everyinfra.com/en/soundcloud-api/artist?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_fields_artist>
 
 #### `search_playlists` (playlist search)
 
@@ -185,7 +185,7 @@ All parameters and fields: <https://everyinfra.com/en/soundcloud-api/artist?utm_
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 
-All parameters and fields: <https://everyinfra.com/en/soundcloud-api/search_playlists?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+All parameters and fields: <https://everyinfra.com/en/soundcloud-api/search_playlists?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_fields_search_playlists>
 
 ### FAQ
 
@@ -195,11 +195,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_faq>
 
 **Can I connect the SoundCloud API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_faq>.
 
 **What legal points apply when I use SoundCloud data?**
 
@@ -216,7 +216,7 @@ The EveryInfra SoundCloud API has 6 capabilities:
 - artist details
 - playlist
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=en_faq>
 
 ### Tested
 
@@ -231,7 +231,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 SoundCloud 公开数据：按关键词搜曲目和歌单，读单曲详情和艺人资料。只需一把 EveryInfra API Key，不用 SoundCloud 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。SoundCloud 共 6 个能力：<https://everyinfra.com/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+本仓库用 Python 或 curl 读 SoundCloud 公开数据：按关键词搜曲目和歌单，读单曲详情和艺人资料。只需一把 EveryInfra API Key，不用 SoundCloud 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。SoundCloud 共 6 个能力：<https://everyinfra.com/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -248,7 +248,7 @@ python main.py playlists lofi --out playlists.csv
 
 - `track` 传具体曲目链接；`artist` 传 soundcloud.com/<作者> 主页（给曲目链接也会截出作者）。两者都可用 `search` 结果里的 `url` 和 `artist_url`。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -286,7 +286,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -298,8 +298,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 播放列表搜索 | `search_playlists` | $1.39 |
 
 - 按调用次数计费，每次约 $0.0014；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
-- SoundCloud 其他 2 个能力的单价见平台页 <https://everyinfra.com/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_pricing>
+- SoundCloud 其他 2 个能力的单价见平台页 <https://everyinfra.com/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -332,7 +332,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `duration_seconds` | 时长，单位秒。 |
 | `genre` | 流派。 |
 
-完整参数和字段：<https://everyinfra.com/soundcloud-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+完整参数和字段：<https://everyinfra.com/soundcloud-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_fields_search>
 
 #### `track`（单曲详情）
 
@@ -363,7 +363,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 这次实测里 `text`、`genre`、`tags` 是空的，不是每条记录都有。
 
-完整参数和字段：<https://everyinfra.com/soundcloud-api/track?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+完整参数和字段：<https://everyinfra.com/soundcloud-api/track?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_fields_track>
 
 #### `artist`（艺人或创作者资料）
 
@@ -388,7 +388,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 这次实测里 `bio`、`city` 是空的，不是每条记录都有。
 
-完整参数和字段：<https://everyinfra.com/soundcloud-api/artist?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+完整参数和字段：<https://everyinfra.com/soundcloud-api/artist?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_fields_artist>
 
 #### `search_playlists`（播放列表搜索）
 
@@ -412,7 +412,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `duration_seconds` | 时长，单位秒。 |
 
-完整参数和字段：<https://everyinfra.com/soundcloud-api/search_playlists?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+完整参数和字段：<https://everyinfra.com/soundcloud-api/search_playlists?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_fields_search_playlists>
 
 ### 常见问题
 
@@ -422,11 +422,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_faq>
 
 **能把 SoundCloud 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_faq>。
 
 **用 SoundCloud 数据要注意哪些合规问题？**
 
@@ -434,7 +434,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 SoundCloud 的哪些数据？**
 
-SoundCloud 有 6 个能力：关键词搜索、用户搜索、播放列表搜索、单曲详情、艺人或创作者资料、播放列表。每个能力的参数和返回字段见平台页 <https://everyinfra.com/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api>
+SoundCloud 有 6 个能力：关键词搜索、用户搜索、播放列表搜索、单曲详情、艺人或创作者资料、播放列表。每个能力的参数和返回字段见平台页 <https://everyinfra.com/soundcloud-api?utm_source=github&utm_medium=example_repo&utm_campaign=soundcloud-api&utm_content=zh_faq>
 
 ### 实测记录
 
